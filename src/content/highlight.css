@@ -1,0 +1,85 @@
+/* Scoped highlight styles injected into the webpage for Word Marker */
+mark.wm-mark {
+  display: inline;
+  padding: 1px 4px;
+  margin: 0 1px;
+  border-radius: 4px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+mark.wm-mark:hover,
+mark.wm-mark.wm-active {
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.22);
+}
+
+mark.wm-mark.wm-pulse {
+  animation: wmPulse 1.1s ease;
+}
+
+@keyframes wmPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+mark.wm-mark.wm-dimmed {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+mark.wm-cat-subject {
+  background-color: #dbeafe !important;
+  border-bottom-color: #2563eb !important;
+  color: #1e3a8a !important;
+}
+
+mark.wm-cat-verb {
+  background-color: #ffe4e6 !important;
+  border-bottom-color: #e11d48 !important;
+  color: #881337 !important;
+}
+
+mark.wm-cat-object {
+  background-color: #d1fae5 !important;
+  border-bottom-color: #059669 !important;
+  color: #064e3b !important;
+}
+
+mark.wm-cat-adjective {
+  background-color: #fef3c7 !important;
+  border-bottom-color: #d97706 !important;
+  color: #78350f !important;
+}
+
+mark.wm-cat-adverb {
+  background-color: #f3e8ff !important;
+  border-bottom-color: #9333ea !important;
+  color: #581c87 !important;
+}
+
+mark.wm-cat-preposition {
+  background-color: #cffafe !important;
+  border-bottom-color: #0891b2 !important;
+  color: #164e63 !important;
+}
+
+mark.wm-cat-conjunction {
+  background-color: #ffedd5 !important;
+  border-bottom-color: #ea580c !important;
+  color: #7c2d12 !important;
+}
+
+mark.wm-cat-clause {
+  background-color: #e0e7ff !important;
+  border-bottom-color: #4f46e5 !important;
+  color: #312e81 !important;
+}

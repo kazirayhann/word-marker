@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Marker — IELTS Interactive Practice Demo</title>
+  <link rel="stylesheet" href="../src/content/highlight.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.75;
+      padding: 28px 18px 80px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #312e81 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.3);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.22);
+      color: #bfdbfe;
+    }
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .step {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+    .step strong { color: #ffffff; display: block; margin-bottom: 2px; }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .legend-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-right: 4px;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+    .card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .passage p {
+      font-size: 15.5px;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+    .passage p:last-child { margin-bottom: 0; }
+    .question-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      font-size: 14.5px;
+    }
+    .question-box strong { color: #0f172a; }
+    .speaker {
+      font-weight: 700;
+      color: #4338ca;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="badge">Word Marker · Interactive IELTS Sandbox</span>
+      </div>
+      <h1>Select any sentence below to test Grammar &amp; POS Highlighting</h1>
+      <p>
+        Turn ON <strong>Selection Trigger</strong> from the Word Marker toolbar icon, then highlight any sentence or paragraph below and click <strong>Analyze Grammar</strong> (or right-click / press <strong>Alt+Shift+A</strong>).
+      </p>
+      <div class="steps">
+        <div class="step"><strong>1. Full Control</strong>Never auto-runs. Tokens are only used when you click Analyze.</div>
+        <div class="step"><strong>2. Hover &amp; Inspect</strong>Hover any colored word for clear, human-friendly grammar notes.</div>
+        <div class="step"><strong>3. Filter by Role</strong>Use the bottom-right panel to isolate Subject + Verb + Object.</div>
+      </div>
+    </section>
+
+    <section class="legend-bar">
+      <span class="legend-title">Color Guide:</span>
+      <span class="pill" style="background:#DBEAFE;color:#1E3A8A;border-color:#2563EB;">Subject</span>
+      <span class="pill" style="background:#FFE4E6;color:#881337;border-color:#E11D48;">Verb</span>
+      <span class="pill" style="background:#D1FAE5;color:#064E3B;border-color:#059669;">Object</span>
+      <span class="pill" style="background:#FEF3C7;color:#78350F;border-color:#D97706;">Adjective</span>
+      <span class="pill" style="background:#F3E8FF;color:#581C87;border-color:#9333EA;">Adverb</span>
+      <span class="pill" style="background:#CFFAFE;color:#164E63;border-color:#0891B2;">Preposition</span>
+      <span class="pill" style="background:#FFEDD5;color:#7C2D12;border-color:#EA580C;">Connector</span>
+      <span class="pill" style="background:#E0E7FF;color:#312E81;border-color:#4F46E5;">Clause</span>
+    </section>
+
+    <article class="card">
+      <div class="card-header">
+        <span class="section-tag">IELTS Academic Reading</span>
+      </div>
+      <h2>The Architecture of Urban Microclimates</h2>
+      <div class="passage">
+        <p>
+          Although modern skyscrapers efficiently accommodate growing urban populations, their glass facades significantly amplify local surface temperatures during summer afternoons.
+        </p>
+        <p>
+          Recent meteorological studies demonstrate that municipal planners can substantially reduce this heat-island effect by integrating shaded pedestrian corridors and reflective rooftop gardens across densely populated districts.
+        </p>
+      </div>
+      <div class="question-box">
+        <strong>True / False / Not Given Question:</strong> Does the passage claim that reflective rooftops completely eliminate high temperatures in every urban district?
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <span class="section-tag">IELTS Writing Task 2</span>
+      </div>
+      <h2>Band 8 Complex Sentence Practice</h2>
+      <div class="passage">
+        <p>
+          While rapid technological automation has undoubtedly displaced certain routine jobs, it has simultaneously created specialized industries that demand creative problem-solving skills from young graduates.
+        </p>
+        <p>
+          Therefore, governments should allocate greater public funding toward lifelong vocational training rather than relying solely on traditional university degrees.
+        </p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <span class="section-tag">IELTS Listening Part 3 Transcript</span>
+      </div>
+      <h2>Research Seminar Discussion</h2>
+      <div class="passage">
+        <p>
+          <span class="speaker">Tutor:</span>Before you submit the final questionnaire next Friday, make sure that your sample group accurately represents both part-time commuters and full-time residents.
+        </p>
+        <p>
+          <span class="speaker">Student:</span>We initially planned to interview only downtown cyclists; however, the transport council strongly recommended broadening our survey to suburban bus passengers as well.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <script src="../src/content/content.js"></script>
+</body>
+</html>

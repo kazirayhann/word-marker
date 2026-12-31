@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Marker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="Word Marker" class="logo" />
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Word Marker</h1>
+            <span class="live-pill" id="status-badge">
+              <span class="dot"></span>
+              <span id="status-text">OFF</span>
+            </span>
+          </div>
+          <p class="greeting" id="greeting-text">Personal IELTS Grammar Assistant</p>
+        </div>
+      </div>
+
+      <button type="button" id="open-options-btn" class="icon-btn" title="Preferences &amp; API Key">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="body">
+      <!-- Setup Banner (shown when onboarding incomplete or key missing in Gemini mode) -->
+      <div class="setup-banner hidden" id="setup-banner">
+        <div class="setup-copy">
+          <strong id="setup-title">Quick Setup</strong>
+          <span id="setup-desc">Add your name and free Gemini API key to get started.</span>
+        </div>
+        <button type="button" id="setup-cta-btn" class="setup-cta">Setup →</button>
+      </div>
+
+      <!-- Master On-Demand Trigger -->
+      <section class="panel">
+        <div class="row-between">
+          <div>
+            <div class="panel-title">On-Demand Selection Trigger</div>
+            <div class="panel-sub">Shows Analyze pill on text select · Never auto-runs</div>
+          </div>
+          <label class="switch" aria-label="Toggle Selection Trigger">
+            <input type="checkbox" id="toggle-enabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Engine & BYOK Status -->
+      <section class="panel">
+        <div class="segmented" role="group" aria-label="Analysis Mode">
+          <button type="button" class="seg-btn" id="mode-demo" data-mode="demo">Offline Demo</button>
+          <button type="button" class="seg-btn" id="mode-gemini" data-mode="gemini">Gemini Free API</button>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-item">
+            <span class="meta-label">Model</span>
+            <span class="meta-val" id="meta-model">Gemini 4 Hydrogen</span>
+          </div>
+          <div class="meta-divider"></div>
+          <div class="meta-item">
+            <span class="meta-label">API Key</span>
+            <button type="button" class="meta-link" id="meta-key-btn">Not set</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Highlight Filters -->
+      <section class="panel">
+        <div class="row-between">
+          <span class="section-label">Active Highlights</span>
+          <div class="mini-links">
+            <button type="button" id="filter-svo" class="mini-link">Only S+V+O</button>
+            <span class="sep">·</span>
+            <button type="button" id="filter-all" class="mini-link">All</button>
+          </div>
+        </div>
+        <div class="chip-grid" id="chip-grid"></div>
+      </section>
+
+      <!-- Primary Actions -->
+      <div class="actions">
+        <button type="button" id="analyze-now-btn" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Analyze Selected Text</span>
+          <kbd class="btn-kbd">Alt+Shift+A</kbd>
+        </button>
+
+        <div class="secondary-row">
+          <button type="button" id="clear-page-btn" class="btn-secondary">Clear Page</button>
+          <button type="button" id="open-demo-btn" class="btn-secondary">Open IELTS Demo</button>
+        </div>
+      </div>
+
+      <div class="inline-feedback hidden" id="inline-feedback"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="stats-bar">0 analyses · 0 cached</span>
+      <button type="button" id="footer-prefs-btn" class="footer-link">Preferences</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

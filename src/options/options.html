@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Marker — Quick Setup</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="viewport">
+    <div class="card">
+      <div class="header">
+        <img src="../../icons/icon48.png" alt="Word Marker" class="logo" />
+        <h1>Welcome to Word Marker</h1>
+        <p class="subtitle">Just two quick things and you're ready to highlight any sentence.</p>
+      </div>
+
+      <form id="setup-form" class="form" novalidate>
+        <div class="field">
+          <label for="user-name">Your Name</label>
+          <input
+            type="text"
+            id="user-name"
+            placeholder="e.g., Rayhan"
+            maxlength="40"
+            autocomplete="name"
+            autofocus
+          />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="api-key">Your Gemini Free API Key</label>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" class="link">Get a free key ↗</a>
+          </div>
+          <div class="input-group">
+            <input
+              type="password"
+              id="api-key"
+              placeholder="Paste your AIza... key"
+              autocomplete="off"
+            />
+            <button type="button" id="toggle-key-vis" class="btn-ghost">Show</button>
+          </div>
+          <p class="hint">Saved only on your browser. Never shared anywhere.</p>
+        </div>
+
+        <div id="status-msg" class="status-msg" aria-live="polite"></div>
+
+        <button type="submit" id="save-btn" class="btn-primary">Save &amp; Continue</button>
+      </form>
+
+      <div class="footer-row">
+        <button type="button" id="open-demo-btn" class="text-link">Try the IELTS Demo page →</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
