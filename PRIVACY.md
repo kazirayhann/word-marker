@@ -52,5 +52,6 @@ If our privacy practices change, we will update this page and revise the "Last U
 ## 8. Contact
 If you have any questions or privacy requests regarding Word Marker, please contact the developer:
 
+- **Email:** [rayhanbd4400@gmail.com](mailto:rayhanbd4400@gmail.com)
 - **GitHub Issues:** [https://github.com/kazirayhann/word-marker/issues](https://github.com/kazirayhann/word-marker/issues)
 - **Chrome Web Store Support:** Support tab on the Word Marker Chrome Web Store listing (`bdpflpbaafmbgigaocbheefoogpnkkhk`)

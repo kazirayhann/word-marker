@@ -36,7 +36,7 @@ PERMISSIONS
 • Google Gemini API access — sends your explicitly selected text directly to Google's Gemini API when using Live Gemini mode.
 
 SUPPORT
-Questions or feedback? Open an issue at https://github.com/kazirayhann/word-marker/issues or use the Chrome Web Store Support tab.
+Questions or feedback? Email rayhanbd4400@gmail.com, open an issue at https://github.com/kazirayhann/word-marker/issues, or use the Chrome Web Store Support tab.
 
 Version 1.1.0 — Initial release with on-demand S-V-O & POS highlighting, interactive breakdown panel, Offline Demo mode, and Bring-Your-Own-Key Gemini mode.
 
@@ -111,7 +111,7 @@ English
 `[Your Chrome Web Store publisher name]`
 
 **Contact Email** [REQUIRED]
-`[YOUR_EMAIL@example.com]`
+`rayhanbd4400@gmail.com`
 
 **Support URL / Email** [RECOMMENDED]
 `https://github.com/kazirayhann/word-marker/issues`
